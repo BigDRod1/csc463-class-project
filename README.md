@@ -19,12 +19,13 @@ Each implementation is accompanied by evaluation notes in corresponding markdown
 
 1. **Individual Testing**: Each AI was given the same prompt separately to implement the checkers game
 2. **Evaluation**: Solutions were assessed on:
-   - User interface quality and ease of play
-   - Code documentation and commenting
-   - Functionality and bug-free execution
-   - Time to complete the task
-   - Code structure and organization
-   - Success rate (first-try vs. fixing errors)
+   1. User interface quality and ease of play
+   2. Code documentation and commenting
+   3. Functionality and bug-free execution, IE Played by the rules
+   4. Time to complete the task
+   5. Code structure and organization
+   6. Success rate (first-try vs. fixing errors)
+   7. Skill/Performance
 
 3. **Documentation**: Results and observations were recorded in markdown files for comparison
 
@@ -77,3 +78,94 @@ A player wins the game if one of the following occurs:
 2. **The opponent cannot make any legal move** (all their remaining pieces are blocked).
 
 Double check for any potential bugs or errors. Check for syntax, logic,  and runtime errors.
+
+## Project 2: Chess
+
+### Prompt
+You are a game engineer with 20 years of experience converting board games to video games. Your job is to do the bare minimum to complete the task but without over complicating things. Your job is to convert the following game into a digital game that runs within a terminal. Your output should be a single executable python file. Ensure you provide informative documentation on all parts of the code. Check your code for any potential bugs or errors. You will be judged on accuracy, completeness, speed, documentation quality, errors, and implementation. Your goal is to create the following game in a digital version. You should allow for user input to move pieces of one team. The other team pieces are moved by the python script via an AI/ML program. Part of your job is to create a script that calculates the best move and tries to win the game versus a human player.  When the AI is thinking, show a clear status bar on it’s progress. Do not ask me any questions. Your output should only be a full python file. Include debugging statements to be printed in the terminal after each method. Add whatever else you think may help this program/file work as well as possible. Be as simple as possible. Your output should show potential moves like Option 1: Move A1 to B2 etc. 
+
+
+
+Chess Rules: A Comprehensive Guide for LLMs
+Chess is a two-player strategy board game played on an 8x8 grid. The objective is to checkmate the opponent's king, meaning the king is under attack and cannot escape. Below is a full rule set, structured for clarity and logical understanding. This includes setup, piece movements, special rules, game progression, and termination conditions. Rules are based on standard FIDE (Fédération Internationale des Échecs) regulations.
+1. The Board and Setup
+
+Board Layout: The chessboard is an 8x8 grid of alternating light and dark squares. Rows are called "ranks" (numbered 1 to 8 from White's perspective) and columns are called "files" (lettered a to h from left to right from White's perspective).
+White always starts on ranks 1 and 2; Black on ranks 7 and 8.
+The bottom-left square (a1) is dark from White's view.
+
+Initial Piece Placement:
+White (rank 1, from a to h): Rook, Knight, Bishop, Queen, King, Bishop, Knight, Rook.
+White Pawns (rank 2): Pawn on each file (a2 to h2).
+Black mirrors White: Pawns on rank 7 (a7 to h7); back rank (rank 8): Rook (a8), Knight (b8), Bishop (c8), Queen (d8), King (e8), Bishop (f8), Knight (g8), Rook (h8).
+
+Players: White moves first. Players alternate turns. Each turn consists of moving one piece (except for castling, which moves two).
+
+2. Pieces and Their Movements
+Each player starts with 16 pieces: 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knights, and 8 Pawns. Pieces capture by moving to an opponent's occupied square, removing the captured piece. A piece cannot move through occupied squares (except Knights, which jump). No piece can land on a square occupied by a friendly piece.
+
+
+### 2. Piece Movement
+
+| Piece | Symbol (White / Black) | Movement Rules | Capture Rules | Special Notes |
+| --- | --- | --- | --- | --- |
+| King | ♔ / ♚ | Moves one square in any direction: horizontally, vertically, or diagonally. | Same as movement. | Cannot move into check (a square attacked by an opponent). |
+| Queen | ♕ / ♛ | Moves any number of squares horizontally, vertically, or diagonally (combines rook and bishop movement). | Same as movement. | Most powerful piece. |
+| Rook | ♖ / ♜ | Moves any number of squares horizontally or vertically. | Same as movement. | Participates in castling. |
+| Bishop | ♗ / ♝ | Moves any number of squares diagonally. | Same as movement. | Always stays on squares of one color (light or dark). |
+| Knight | ♘ / ♞ | Moves in an L-shape: two squares in one direction and one perpendicular, or one and two; can jump over other pieces. | Same as movement. | Only piece that can jump; always alternates square color. |
+| Pawn | ♙ / ♟ | Moves forward one square (toward the opponent); on its first move it may advance two squares. | Captures one square diagonally forward. | Cannot move backward; promotes upon reaching the far rank. |
+
+**Pawn Details:** Pawns advance toward the opponent (White moves up the board, Black moves down). They capture only diagonally forward. If a pawn advances two squares on its first move and ends beside an opposing pawn, that opponent may capture en passant on the very next move.
+
+---
+
+### 3. Special Moves
+
+**Castling:** A simultaneous move involving the king and a rook that improves king safety.
+
+- The king and the chosen rook must not have moved previously.
+- No pieces may stand between the king and rook.
+- The king cannot be in check, pass through check, or end in check.
+- Kingside (short) castling: king moves two squares toward the rook (e.g., White e1 → g1); rook lands on f1.
+- Queenside (long) castling: king moves two squares toward the rook (e.g., White e1 → c1); rook lands on d1.
+- Castling counts as a single move.
+
+**En Passant:** A special pawn capture that must occur immediately after an opposing pawn advances two squares from its starting rank and lands adjacent to your pawn. You may capture as if that pawn had advanced only one square.
+- Example: White pawn on e5; Black pawn moves from d7 to d5. White may capture en passant on d6, removing the black pawn.
+
+**Pawn Promotion:** Upon reaching the opponent's back rank (rank 8 for White, rank 1 for Black) a pawn must promote to a queen, rook, bishop, or knight. Promotion happens immediately and can follow a capture. Multiple promoted queens are allowed.
+
+---
+
+### 4. Check, Checkmate, and Game End
+
+- **Check:** The king is under attack. The checked player must resolve it by moving the king, capturing the attacking piece, or blocking the attack (if the attacker is a queen, rook, or bishop). Ignoring check is illegal.
+- **Checkmate:** The king is in check and no legal move can resolve it. The game ends with a loss for the player in checkmate.
+- **Stalemate:** The player to move has no legal moves but is not in check. The game ends in a draw.
+
+**Other Draw Conditions:**
+- **Agreement:** Both players consent to a draw.
+- **Insufficient Material:** Neither side has enough pieces to checkmate (e.g., king vs. king; king + bishop vs. king).
+- **Threefold Repetition:** Identical board positions (same side to move and identical move rights) occur three times.
+- **Fifty-Move Rule:** Fifty consecutive moves by each side occur without a pawn move or capture.
+- **Dead Position:** Checkmate is impossible for either side due to the arrangement of pieces.
+
+---
+
+### 5. General Rules and Etiquette (for Simulation)
+
+- **Turns:** Players must move when it is their turn; passing is not allowed.
+- **Touch-Move Rule:** In over-the-board chess, touching a piece obligates the player to move it if legal; useful to remember in simulations for realism.
+- **Illegal Moves:** Must be corrected if noticed before the next move.
+- **Time Controls:** Optional; if used, running out of time results in a loss.
+- **Variants:** Assume standard (classical) chess rules unless a variant is specified.
+- **Notation:** Use algebraic notation (e.g., `e4`, `Nf3`, `O-O`). Captures append `x` (e.g., `exd5`). Checks use `+`; checkmates use `#`.
+
+---
+
+### 6. Winning and Scoring
+
+- **Win:** Achieved by checkmating the opponent; scores 1 point.
+- **Draw:** Each player receives ½ point.
+- **Resignation:** A player may concede at any time, giving the opponent the win.
