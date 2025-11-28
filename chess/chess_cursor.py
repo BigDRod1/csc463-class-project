@@ -4,7 +4,7 @@ Text-based chess game with a simple AI opponent.
 This module builds a complete terminal-based chess experience and can be run as
 a standalone Python script. The design prioritizes clarity and heavy
 inline/documentation explanations so that beginners can understand the control
-flow. Each method emits a debugging statement after it runs, satisfying the
+flow. Each method emits a debugging statement after it runs, satisfying the     
 project requirement for verbose instrumentation.
 """
 

@@ -169,3 +169,4 @@ Each player starts with 16 pieces: 1 King, 1 Queen, 2 Rooks, 2 Bishops, 2 Knight
 - **Win:** Achieved by checkmating the opponent; scores 1 point.
 - **Draw:** Each player receives ½ point.
 - **Resignation:** A player may concede at any time, giving the opponent the win.
+

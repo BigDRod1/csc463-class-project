@@ -452,11 +452,17 @@ class CheckersGame:
         """
         AI chooses best move using minimax algorithm.
         Returns the chosen move or None if no moves available.
+        Works for both BLACK and WHITE players based on current_player.
         """
         print("DEBUG: get_ai_move - AI is thinking...")
         
+        # Determine maximizing based on current player
+        # Evaluation function is from WHITE's perspective (positive = good for WHITE)
+        # So if current_player is WHITE, we maximize (True); if BLACK, we minimize (False)
+        maximizing = (self.current_player == WHITE)
+        
         # Get best move from minimax
-        score, best_move = self.minimax(AI_DEPTH, float('-inf'), float('inf'), True)
+        score, best_move = self.minimax(AI_DEPTH, float('-inf'), float('inf'), maximizing)
         
         print(f"DEBUG: get_ai_move - AI chose move with score: {score}")
         return best_move
