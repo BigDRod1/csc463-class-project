@@ -1,4 +1,4 @@
-# **15–Page Paper Outline: Self-Directed Learning Project Comparing AI Systems**
+ # **15–Page Paper Outline: Self-Directed Learning Project Comparing AI Systems**
 
 ## **1. Introduction (1–1.5 pages)**
 
@@ -273,47 +273,6 @@ Break this into subsections to expand naturally.
 
 ---
 
-## **7. Building Tournament Infrastructure (1–2 pages)**
-
-### **7.1 Why Create Tournament Scripts?**
-
-- Wanting objective performance comparisons
-- Testing engines in controlled environments
-- Eliminating human bias from evaluations
-
-### **7.2 Design Decisions for `checkers_tournament.py`**
-
-- Creating `EngineAdapter` base class
-- Handling different board representations
-- Building conversion functions (`_normalize_board`, `_board_to_cursor`, etc.)
-- Implementing round-robin format
-- Tracking wins, losses, draws
-- Suppressing output during games for cleaner results
-
-### **7.3 Design Decisions for `chess_tournament.py`**
-
-- Using python-chess as the game arbiter
-- Converting between python-chess and each engine's format
-- Handling special moves (castling, en passant, promotion)
-- Coordinate system conversions
-- Error handling when engines fail to provide legal moves
-
-### **7.4 Challenges Encountered**
-
-- Interface incompatibilities
-- Different move representations
-- Handling errors gracefully
-- Performance optimization (suppressing output, disabling sleep)
-- Ensuring fair play (each pair plays as both colors)
-
-### **7.5 What You Learned**
-
-- The importance of standardized interfaces
-- Adapter pattern in practice
-- How to make incompatible systems work together
-- Testing and validation strategies
-
----
 
 ## **8. What I would have done with more time (1-2 pages)**
 

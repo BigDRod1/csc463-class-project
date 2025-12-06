@@ -12,10 +12,10 @@ Took 3:16
 
 ### Chess 
 
-1. 7, looks good easy to play, 
-2. 6 yes, except of options, made it harder to move
-3. 7, Code executes correctly with all chess rules properly implemented (castling, en passant, promotion). No syntax errors or crashes observed. Works on first try. However, code uses empty strings ('') for empty squares instead of standard None/'.' which could cause edge case issues. Some complex position evaluations may have subtle bugs, but core functionality is solid.
-4. 2, 4:50, took the longest
-5. 5, 740 lines
+1. 6, looks good easy to play, 
+2. 7 yes, except of options, made it harder to move
+3. 10 , works perfect
+4. 3, 4:50, took the longest
+5. 5, 740 lines, long functions 
 6. 10, only 1 iteration
 7. 4, Tournament performance: 3rd place out of 4 engines with 11.5 points. Below-average performance suggests the AI's evaluation function or search depth may be suboptimal. Makes legal moves but strategic decisions are weaker than competitors.
